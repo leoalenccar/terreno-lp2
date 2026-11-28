@@ -5,34 +5,45 @@ import terreno.Terreno;
 import java.util.Random;
 
 public class ValueNoise extends GeradorAltitude {
-    static final int DIVISOES = 32;
+    static final int DIVISOES_BASE = 32;
+    static final double MIN_CELULA = 4.0;
 
-    public ValueNoise(long seed, int min, int max) {
+
+    protected ValueNoise(long seed, int min, int max) {
         super(seed, min, max);
     }
 
-    private static double interpolar(double a, double b , double t){
-        return a + (b-a) * t;
+    private static double interpolar(double a, double b, double t) {
+        return a + (b - a) * t;
     }
 
 
     @Override
     protected void preencher(Terreno terreno, Random random) {
-        int tamanho = terreno.getTamanho();
-        double escala = (double) tamanho/DIVISOES;
-        int lado = DIVISOES+2;
-        double[][]malha = new double[lado][lado];
+        int linhas = terreno.getLinhas();
+        int colunas = terreno.getColunas();
 
-        for (int ii = 0; ii < lado; ii++) {
-            for (int jj = 0; jj < lado; jj++) {
+        //TODO: implementar oitavas
+
+        //O tamanho da célula da imagem é dado pela maior dimensão dividido por uma constante de divisão,
+        // ou por um tamanho mínimo de célula, se ele for maior que o resultado da divisão
+        double celula = Math.max(MIN_CELULA, Math.max(linhas, colunas) / (double) DIVISOES_BASE);
+
+        int divLinhas = (int) Math.ceil(linhas / celula);
+        int divColunas = (int) Math.ceil(colunas / celula);
+
+        double[][] malha = new double[divLinhas + 2][divColunas + 2];
+
+        for (int ii = 0; ii < malha.length; ii++) {
+            for (int jj = 0; jj < malha[ii].length; jj++) {
                 malha[ii][jj] = random.nextDouble();
             }
         }
 
-        for (int linha = 0; linha < tamanho; linha++){
-            for (int coluna = 0; coluna < tamanho; coluna++) {
-                double y = linha / escala;
-                double x = coluna/ escala;
+        for (int linha = 0; linha < linhas; linha++) {
+            for (int coluna = 0; coluna < colunas; coluna++) {
+                double y = linha / celula;
+                double x = coluna / celula;
 
                 int y0 = (int) y;
                 int x0 = (int) x;
@@ -40,10 +51,10 @@ public class ValueNoise extends GeradorAltitude {
                 double fy = y - y0;
                 double fx = x - x0;
 
-                fy = Math.pow(fy,2) * (3-2*fy);
-                fx = Math.pow(fx,2) * (3-2*fx);
+                fy = Math.pow(fy, 2) * (3 - 2 * fy);
+                fx = Math.pow(fx, 2) * (3 - 2 * fx);
 
-                double topo = interpolar(malha[y0][x0], malha[y0][x0+1],fx);
+                double topo = interpolar(malha[y0][x0], malha[y0][x0 + 1], fx);
                 double base = interpolar(malha[y0 + 1][x0], malha[y0 + 1][x0 + 1], fx);
                 double valor = interpolar(topo, base, fy);
                 terreno.setAltitude(linha, coluna, (int) Math.round(min + valor * (max - min)));
