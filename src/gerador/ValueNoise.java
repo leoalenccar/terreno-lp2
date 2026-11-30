@@ -73,6 +73,8 @@ public class ValueNoise extends GeradorAltitude {
                     soma[jj][kk] += amplitude * camada[jj][kk];
                 }
             }
+            amplitude *= PERSISTENCIA;
+            celula /= 2;
         }
 
         double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;

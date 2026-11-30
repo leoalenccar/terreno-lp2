@@ -15,13 +15,11 @@ import terreno.Terreno;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.concurrent.ExecutionException;
 
 public class Controlador {
 
 
     Terreno terreno;
-    DadosSaida dados;
     BufferedImage imagem;
     Paleta paleta;
 
@@ -29,11 +27,6 @@ public class Controlador {
     public Controlador() {
         this.terreno = null;
         this.imagem = null;
-    }
-
-    private void atualizarDados() {
-        dados.setImagem(this.imagem);
-        dados.setTerreno(this.terreno);
     }
 
     public void selecionarPaleta(PaletaEnum cor) throws IOException {
@@ -44,22 +37,25 @@ public class Controlador {
         paleta = new Paleta(caminho);
     }
 
-    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, PaletaEnum cor, boolean sombra) {
+    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
-        this.terreno = gerador.gerar(linhas, colunas);
-        try {
-            selecionarPaleta(cor);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        Renderizador renderizador = new Renderizador(paleta, max, min,sombra);
-        this.imagem = renderizador.renderizar(this.terreno);
-        atualizarDados();
+        Terreno novoTerreno = gerador.gerar(linhas, colunas);
+        BufferedImage novaImagem = new Renderizador(paleta, max, min, sombra).renderizar(novoTerreno);
+
+        this.terreno = novoTerreno;
+        this.imagem = novaImagem;
     }
 
     public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
+        if (terreno == null || imagem == null) {
+            throw new IllegalArgumentException("Gere a imagem antes de exportar");
+        }
         ISaida saida = new SaidaFactory().criar(tipoSaida);
-        saida.exportar(dados, caminho);
+        saida.exportar(new DadosSaida(terreno, imagem), caminho);
+    }
+
+    public BufferedImage getImagem() {
+        return imagem;
     }
 
 }
