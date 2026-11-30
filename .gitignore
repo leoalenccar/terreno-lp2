@@ -1,1 +1,4 @@
 *.lock
+output/
+.idea/
+*.iml
