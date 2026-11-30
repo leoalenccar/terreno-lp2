@@ -1,4 +1,4 @@
-package Paleta;
+package renderizador;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,11 +8,13 @@ import java.awt.Color;
 import java.io.IOException;
 
 public class Paleta {
-    private final List<Color> paleta;
     private int tamanho;
+    private final String nome;
+    private final List<Color> paleta;
 
     public Paleta(Path arquivo) throws IOException {
         this.paleta = new ArrayList<>();
+        this.nome = arquivo.getFileName().toString();
         List<String> linhas = Files.readAllLines(arquivo);
         for (String linha : linhas) {
             if (linha.length() != 7 || !linha.startsWith("#") || linha.isEmpty()) {
@@ -42,12 +44,8 @@ public class Paleta {
         }
     }
 
-    public static void main(String[] args) throws IOException {
-        Path arquivo = Path.of("cores.hex");
-        Paleta paleta = new Paleta(arquivo);
-
-        System.out.println(paleta.obterTamanho());
-        System.out.println(paleta.obterCor(9));
-        paleta.listarCores();
+    @Override
+    public String toString() {
+        return nome;
     }
 }

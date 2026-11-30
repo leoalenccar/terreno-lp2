@@ -8,7 +8,7 @@ public class DadosSaida {
     private Terreno terreno;
     private BufferedImage imagem;
 
-    DadosSaida (){
+    DadosSaida() {
         this.terreno = null;
         this.imagem = null;
     }
