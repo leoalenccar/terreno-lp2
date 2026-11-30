@@ -1,6 +1,7 @@
 package controlador;
 
 import enums.AlgoritmoEnum;
+import enums.PaletaEnum;
 import enums.SaidaEnum;
 import gerador.GeradorAltitude;
 import gerador.GeradorFactory;
@@ -13,39 +14,48 @@ import terreno.Terreno;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.nio.file.Path;
 
 public class Controlador {
-    Terreno terreno;
-    DadosSaida dados;
-    BufferedImage imagem;
-    Paleta paleta = new Paleta(null);
-    // Renderizador renderizador = new Renderizador(null, 0, 0);
 
-    public Controlador() throws IOException {
+
+    Terreno terreno;
+    BufferedImage imagem;
+    Paleta paleta;
+
+
+    public Controlador() {
         this.terreno = null;
         this.imagem = null;
     }
 
-    private void atualizarDados() {
-        dados.setImagem(this.imagem);
-        dados.setTerreno(this.terreno);
+    public void selecionarPaleta(PaletaEnum cor) throws IOException {
+        Path caminho = Path.of("resources/cores.hex");
+        if (cor == PaletaEnum.CINZA) {
+            caminho = Path.of("resources/cinza.hex");
+        }
+        paleta = new Paleta(caminho);
     }
 
-    public void alterarPaleta() {
-
-    }
-
-    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas) {
+    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
-        this.terreno = gerador.gerar(linhas, colunas);
+        Terreno novoTerreno = gerador.gerar(linhas, colunas);
+        BufferedImage novaImagem = new Renderizador(paleta, max, min, sombra).renderizar(novoTerreno);
 
-        // Falta a classe Renderizador pra gerar a imagem
-        atualizarDados();
+        this.terreno = novoTerreno;
+        this.imagem = novaImagem;
     }
 
-    public void exportarArquivo(SaidaEnum tipoSaida) {
+    public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
+        if (terreno == null || imagem == null) {
+            throw new IllegalArgumentException("Gere a imagem antes de exportar");
+        }
         ISaida saida = new SaidaFactory().criar(tipoSaida);
-        saida.exportar(dados);
+        saida.exportar(new DadosSaida(terreno, imagem), caminho);
+    }
+
+    public BufferedImage getImagem() {
+        return imagem;
     }
 
 }
