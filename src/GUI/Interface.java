@@ -78,6 +78,7 @@ public class Interface extends JFrame {
                 atualizarPainelCores();
                 if (seletorPaleta.getSelectedItem() == PaletaEnum.CINZA) {
                     fatorDeSombreamentoCheckBox.setEnabled(false);
+                    fatorDeSombreamentoCheckBox.setSelected(false);
                 } else {
                     fatorDeSombreamentoCheckBox.setEnabled(true);
                 }
