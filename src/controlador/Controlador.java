@@ -28,13 +28,13 @@ public class Controlador {
     }
 
     public void selecionarPaleta(PaletaEnum cor) throws IOException {
-        Path caminho = Path.of("terreno-lp2/resources/cores_30.hex");
+        Path caminho = Path.of("resources/cores_30.hex");
         if (cor == PaletaEnum.CORES_30ALT) {
-            caminho = Path.of("terreno-lp2/resources/cores_30alt.hex");
+            caminho = Path.of("resources/cores_30alt.hex");
         } else if (cor == PaletaEnum.CORES_60) {
-            caminho = Path.of("terreno-lp2/resources/cores_60.hex");
+            caminho = Path.of("resources/cores_60.hex");
         } else if (cor == PaletaEnum.CINZA) {
-            caminho = Path.of("terreno-lp2/resources/escala_cinza.hex");
+            caminho = Path.of("resources/escala_cinza.hex");
         }
         paleta = new Paleta(caminho);
     }
