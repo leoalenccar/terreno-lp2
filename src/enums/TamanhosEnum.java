@@ -1,10 +1,11 @@
 package enums;
 
 public enum TamanhosEnum {
-    PEQUENO_17("Matriz pequena (17x17)"),
-    MEDIO_65("Matriz média (65x65)"),
+    PEQUENA_17("Matriz pequena (17x17)"),
+    MEDIA_65("Matriz média (65x65)"),
     GRANDE_257("Matriz grande (257x257)"),
-    GIGANTE_1025("Matriz gigante (1025x1025)");
+    GIGANTE_513("Matriz gigante (513x513)"),
+    ENORME_1025("Matriz enorme (1025x1025)");
 
     private final String exibicao;
 

@@ -8,11 +8,13 @@ import java.awt.Color;
 import java.io.IOException;
 
 public class Paleta {
-    private final List<Color> paleta;
     private int tamanho;
+    private final String nome;
+    private final List<Color> paleta;
 
     public Paleta(Path arquivo) throws IOException {
         this.paleta = new ArrayList<>();
+        this.nome = arquivo.getFileName().toString();
         List<String> linhas = Files.readAllLines(arquivo);
         for (String linha : linhas) {
             if (linha.length() != 7 || !linha.startsWith("#") || linha.isEmpty()) {
@@ -23,11 +25,11 @@ public class Paleta {
         }
     }
 
-    public int getTamanho() {
+    public int obterTamanho() {
         return tamanho;
     }
 
-    public Color getCor(int indice) {
+    public Color obterCor(int indice) {
         if (indice < 0 || indice >= tamanho) {
             return Color.BLACK;
         }
@@ -40,5 +42,10 @@ public class Paleta {
             System.out.println("Índice " + Integer.toString(n) + ": " + cor + "\n");
             n++;
         }
+    }
+
+    @Override
+    public String toString() {
+        return nome;
     }
 }

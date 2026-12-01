@@ -12,7 +12,7 @@ public class Terreno {
     }
 
     public Terreno(int linhas, int colunas) {
-        if(linhas <= 0 || colunas <= 0) {
+        if (linhas <= 0 || colunas <= 0) {
             throw new IllegalArgumentException("Linhas e colunas devem ser positivas");
         }
 

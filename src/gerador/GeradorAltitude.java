@@ -31,8 +31,8 @@ public abstract class GeradorAltitude {
 
     // nao deixa altitude ser menor que o mínimo ou maior que o máximo
     private void limitar(Terreno t) {
-        for(int lin = 0; lin < t.getLinhas(); lin++) {
-            for(int col = 0; col < t.getColunas(); col++) {
+        for (int lin = 0; lin < t.getLinhas(); lin++) {
+            for (int col = 0; col < t.getColunas(); col++) {
                 int alt = t.getAltitude(lin, col);
                 if (alt < min) {
                     alt = min;

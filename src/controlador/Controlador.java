@@ -18,11 +18,9 @@ import java.nio.file.Path;
 
 public class Controlador {
 
-
     Terreno terreno;
     BufferedImage imagem;
     Paleta paleta;
-
 
     public Controlador() {
         this.terreno = null;
@@ -30,20 +28,27 @@ public class Controlador {
     }
 
     public void selecionarPaleta(PaletaEnum cor) throws IOException {
-        Path caminho = Path.of("resources/cores.hex");
-        if (cor == PaletaEnum.CINZA) {
-            caminho = Path.of("resources/cinza.hex");
+        Path caminho = Path.of("terreno-lp2/resources/cores_30.hex");
+        if (cor == PaletaEnum.CORES_30ALT) {
+            caminho = Path.of("terreno-lp2/resources/cores_30alt.hex");
+        } else if (cor == PaletaEnum.CORES_60) {
+            caminho = Path.of("terreno-lp2/resources/cores_60.hex");
+        } else if (cor == PaletaEnum.CINZA) {
+            caminho = Path.of("terreno-lp2/resources/escala_cinza.hex");
         }
         paleta = new Paleta(caminho);
     }
 
-    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
+    public BufferedImage gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas,
+            boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
         Terreno novoTerreno = gerador.gerar(linhas, colunas);
-        BufferedImage novaImagem = new Renderizador(paleta, max, min, sombra).renderizar(novoTerreno);
+        BufferedImage novaImagem = new Renderizador(paleta, min, max, sombra).renderizar(novoTerreno);
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
+
+        return imagem;
     }
 
     public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
@@ -54,8 +59,7 @@ public class Controlador {
         saida.exportar(new DadosSaida(terreno, imagem), caminho);
     }
 
-    public BufferedImage getImagem() {
-        return imagem;
+    public Paleta obterPaleta() {
+        return paleta;
     }
-
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="GUI.Interface">
-  <grid id="27dc6" binding="painelMain" layout-manager="GridLayoutManager" row-count="22" column-count="7" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+  <grid id="27dc6" binding="painelMain" layout-manager="GridLayoutManager" row-count="23" column-count="7" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
     <margin top="0" left="0" bottom="0" right="0"/>
     <constraints>
       <xy x="20" y="20" width="856" height="660"/>
@@ -45,7 +45,7 @@
       </component>
       <vspacer id="1dc3">
         <constraints>
-          <grid row="1" column="3" row-span="20" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
+          <grid row="1" column="3" row-span="21" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
             <minimum-size width="10" height="10"/>
             <preferred-size width="10" height="10"/>
             <maximum-size width="10" height="10"/>
@@ -71,23 +71,14 @@
       </component>
       <component id="1d8fb" class="javax.swing.JButton" binding="gerarTerrenoButton" default-binding="true">
         <constraints>
-          <grid row="20" column="1" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="21" column="1" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
           <font name="Verdana"/>
           <text value="Gerar terreno"/>
         </properties>
       </component>
-      <hspacer id="ff76e">
-        <constraints>
-          <grid row="19" column="1" row-span="1" col-span="2" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
-            <minimum-size width="20" height="20"/>
-            <preferred-size width="20" height="20"/>
-            <maximum-size width="20" height="20"/>
-          </grid>
-        </constraints>
-      </hspacer>
-      <grid id="59e0b" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+      <grid id="59e0b" binding="painelImagem" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
         <margin top="0" left="0" bottom="0" right="0"/>
         <constraints>
           <grid row="1" column="4" row-span="19" col-span="2" vsize-policy="7" hsize-policy="7" anchor="0" fill="3" indent="0" use-parent-layout="true"/>
@@ -134,7 +125,7 @@
       </hspacer>
       <hspacer id="ce98d">
         <constraints>
-          <grid row="21" column="1" row-span="1" col-span="5" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
+          <grid row="22" column="1" row-span="1" col-span="5" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
             <minimum-size width="20" height="20"/>
             <preferred-size width="20" height="20"/>
             <maximum-size width="20" height="20"/>
@@ -143,7 +134,7 @@
       </hspacer>
       <vspacer id="f569b">
         <constraints>
-          <grid row="0" column="0" row-span="22" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
+          <grid row="0" column="0" row-span="23" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
             <minimum-size width="20" height="20"/>
             <preferred-size width="20" height="20"/>
             <maximum-size width="20" height="20"/>
@@ -152,7 +143,7 @@
       </vspacer>
       <component id="54937" class="javax.swing.JButton" binding="exportarImagemButton" default-binding="true">
         <constraints>
-          <grid row="20" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="21" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
           <font name="Verdana"/>
@@ -161,7 +152,7 @@
       </component>
       <component id="cd3f8" class="javax.swing.JButton" binding="exportarTerrenoButton">
         <constraints>
-          <grid row="20" column="5" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="21" column="5" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties>
           <font name="Verdana"/>
@@ -170,7 +161,7 @@
       </component>
       <vspacer id="9a08a">
         <constraints>
-          <grid row="0" column="6" row-span="22" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
+          <grid row="0" column="6" row-span="23" col-span="1" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false">
             <minimum-size width="20" height="20"/>
             <preferred-size width="20" height="20"/>
             <maximum-size width="20" height="20"/>
@@ -321,6 +312,33 @@
       <hspacer id="e5826">
         <constraints>
           <grid row="17" column="1" row-span="1" col-span="2" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
+            <minimum-size width="20" height="20"/>
+            <preferred-size width="20" height="20"/>
+            <maximum-size width="20" height="20"/>
+          </grid>
+        </constraints>
+      </hspacer>
+      <component id="c26dd" class="javax.swing.JCheckBox" binding="fatorDeSombreamentoCheckBox" default-binding="true">
+        <constraints>
+          <grid row="19" column="1" row-span="1" col-span="2" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Verdana"/>
+          <text value="Fator de sombreamento?"/>
+        </properties>
+      </component>
+      <hspacer id="d27a8">
+        <constraints>
+          <grid row="20" column="1" row-span="1" col-span="2" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
+            <minimum-size width="20" height="20"/>
+            <preferred-size width="20" height="20"/>
+            <maximum-size width="20" height="20"/>
+          </grid>
+        </constraints>
+      </hspacer>
+      <hspacer id="aa651">
+        <constraints>
+          <grid row="20" column="4" row-span="1" col-span="2" vsize-policy="1" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
             <minimum-size width="20" height="20"/>
             <preferred-size width="20" height="20"/>
             <maximum-size width="20" height="20"/>
