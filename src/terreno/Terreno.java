@@ -12,7 +12,7 @@ public class Terreno {
     }
 
     public Terreno(int linhas, int colunas) {
-        if(linhas <= 0 || colunas <= 0) {
+        if (linhas <= 0 || colunas <= 0) {
             throw new IllegalArgumentException("Linhas e colunas devem ser positivas");
         }
 
@@ -20,7 +20,7 @@ public class Terreno {
         this.colunas = colunas;
         this.altitudes = new int[linhas][colunas];
     }
-    
+
     public int getAltitude(int lin, int col) {
         validar(lin, col);
         return altitudes[lin][col];
