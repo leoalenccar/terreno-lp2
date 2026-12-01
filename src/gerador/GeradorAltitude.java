@@ -39,7 +39,6 @@ public abstract class GeradorAltitude {
                 } else if (alt > max) {
                     alt = max;
                 }
-
                 t.setAltitude(lin, col, alt);
             }
         }

@@ -8,7 +8,7 @@ public class DadosSaida {
     private final Terreno terreno;
     private final BufferedImage imagem;
 
-    public DadosSaida (Terreno terreno, BufferedImage imagem){
+    public DadosSaida(Terreno terreno, BufferedImage imagem) {
         this.terreno = terreno;
         this.imagem = imagem;
     }
@@ -20,5 +20,4 @@ public class DadosSaida {
     public BufferedImage getImagem() {
         return imagem;
     }
-
 }

@@ -35,5 +35,4 @@ public class PainelPaleta extends JPanel {
             g.fillRect(ini, 0, fim, altura);
         }
     }
-
 }

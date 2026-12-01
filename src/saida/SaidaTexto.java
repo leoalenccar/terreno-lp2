@@ -29,7 +29,7 @@ public class SaidaTexto implements ISaida {
             }
             Files.writeString(caminho, texto);
         } catch (IOException err) {
-            throw new RuntimeException("Não foi possível exportar o terreno pasar essa pasta/diretório: " + caminho,
+            throw new RuntimeException("Não foi possível exportar o terreno para essa pasta/diretório: " + caminho,
                     err);
         }
     }

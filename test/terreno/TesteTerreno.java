@@ -22,7 +22,7 @@ public class TesteTerreno {
         boolean lancou = false;
         try {
             t3.getAltitude(0, 5);
-        } catch(PosicaoInvalidaException e) {
+        } catch (PosicaoInvalidaException e) {
             lancou = true;
         }
         assert lancou : "posição (5, 0) deveria lançar exceção";
@@ -30,8 +30,8 @@ public class TesteTerreno {
         // testa criar terreno com tamanho invalido
         boolean lancouTamanho = false;
         try {
-            new Terreno(0,0);
-        } catch(IllegalArgumentException e) {
+            new Terreno(0, 0);
+        } catch (IllegalArgumentException e) {
             lancouTamanho = true;
         }
         assert lancouTamanho : "tamanho 0 deveria lançar exceção";

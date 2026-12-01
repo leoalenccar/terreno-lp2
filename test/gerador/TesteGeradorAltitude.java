@@ -16,10 +16,10 @@ public class TesteGeradorAltitude {
             this.valor = valor;
         }
 
-        @Override 
+        @Override
         protected void preencher(Terreno t, Random r) {
-            for(int lin = 0; lin < t.getLinhas(); lin++) {
-                for(int col = 0; col < t.getColunas(); col++) {
+            for (int lin = 0; lin < t.getLinhas(); lin++) {
+                for (int col = 0; col < t.getColunas(); col++) {
                     t.setAltitude(lin, col, valor);
                 }
             }
@@ -44,11 +44,11 @@ public class TesteGeradorAltitude {
         Terreno t4 = new AltitudeIgual(8, 5, 10, 15).gerar(5, 5);
         assert t4.getAltitude(0, 0) == 10 : "valor acima do max deveria virar max";
 
-        //testa min = max lança exceção
+        // testa min = max lança exceção
         boolean lancouIgual = false;
         try {
             new AltitudeIgual(13, 10, 10, 13);
-        } catch(IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             lancouIgual = true;
         }
         assert lancouIgual : "min = max deveria lançar exceção";

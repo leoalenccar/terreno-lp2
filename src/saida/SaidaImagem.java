@@ -40,5 +40,4 @@ public class SaidaImagem implements ISaida {
             throw new RuntimeException("Não foi possível gravar a imagem no caminho: " + caminho);
         }
     }
-
 }
