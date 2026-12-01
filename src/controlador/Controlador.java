@@ -40,7 +40,7 @@ public class Controlador {
     public BufferedImage gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
         Terreno novoTerreno = gerador.gerar(linhas, colunas);
-        BufferedImage novaImagem = new Renderizador(paleta, max, min, sombra).renderizar(novoTerreno);
+        BufferedImage novaImagem = new Renderizador(paleta, min, max, sombra).renderizar(novoTerreno);
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
