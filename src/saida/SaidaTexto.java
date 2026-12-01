@@ -43,7 +43,11 @@ public class SaidaTexto implements ISaida {
         String texto = "Tamanho: "+ linhas +" x " + colunas + "\nMatriz:\n\n";
         for (int ii = 0; ii < linhas; ii++) {
             for (int jj = 0; jj < colunas; jj++) {
-                texto = texto.concat(Integer.toString(terreno.getAltitude(ii,jj)));
+                String espaco = " ";
+                if (jj == colunas-1){
+                    espaco = "\n"
+                }
+                texto = texto.concat(Integer.toString(terreno.getAltitude(ii,jj))+espaco);
             }
             texto = texto.concat("\n");
         }
