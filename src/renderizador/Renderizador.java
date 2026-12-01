@@ -29,11 +29,11 @@ public class Renderizador {
 
     private Color corAltitude(int altitude) {
         double t = (double) (altitude - min) / (max - min);
-        int n = paleta.getTamanho();
+        int n = paleta.obterTamanho();
         int indice = (int) (t * (n - 1));
         indice = Math.max(0, Math.min(n - 1, indice));
 
-        return paleta.getCor(indice);
+        return paleta.obterCor(indice);
     }
 
     private boolean emSombra(Terreno t, int lin, int col, int dist) {

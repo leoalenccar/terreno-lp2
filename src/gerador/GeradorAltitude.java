@@ -9,7 +9,7 @@ public abstract class GeradorAltitude {
     protected int max;
 
     protected GeradorAltitude(long seed, int min, int max) {
-        if(min >= max) {
+        if (min >= max) {
             throw new IllegalArgumentException("min deve ser menor que max");
         }
 
@@ -31,10 +31,10 @@ public abstract class GeradorAltitude {
 
     // nao deixa altitude ser menor que o mínimo ou maior que o máximo
     private void limitar(Terreno t) {
-        for(int lin = 0; lin < t.getLinhas(); lin++) {
-            for(int col = 0; col < t.getColunas(); col++) {
+        for (int lin = 0; lin < t.getLinhas(); lin++) {
+            for (int col = 0; col < t.getColunas(); col++) {
                 int alt = t.getAltitude(lin, col);
-                if(alt < min) {
+                if (alt < min) {
                     alt = min;
                 } else if (alt > max) {
                     alt = max;
