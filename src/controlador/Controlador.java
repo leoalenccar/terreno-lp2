@@ -37,13 +37,15 @@ public class Controlador {
         paleta = new Paleta(caminho);
     }
 
-    public void gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
+    public BufferedImage gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas, boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
         Terreno novoTerreno = gerador.gerar(linhas, colunas);
         BufferedImage novaImagem = new Renderizador(paleta, max, min, sombra).renderizar(novoTerreno);
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
+
+        return imagem;
     }
 
     public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
@@ -52,10 +54,6 @@ public class Controlador {
         }
         ISaida saida = new SaidaFactory().criar(tipoSaida);
         saida.exportar(new DadosSaida(terreno, imagem), caminho);
-    }
-
-    public BufferedImage getImagem() {
-        return imagem;
     }
 
 }
