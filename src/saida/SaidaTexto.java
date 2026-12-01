@@ -45,7 +45,7 @@ public class SaidaTexto implements ISaida {
             for (int jj = 0; jj < colunas; jj++) {
                 String espaco = " ";
                 if (jj == colunas-1){
-                    espaco = "\n"
+                    espaco = "\n";
                 }
                 texto = texto.concat(Integer.toString(terreno.getAltitude(ii,jj))+espaco);
             }
