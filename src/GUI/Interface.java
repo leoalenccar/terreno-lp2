@@ -19,11 +19,11 @@ public class Interface extends JFrame {
     private JButton exportarImagemButton;
     private JButton exportarTerrenoButton;
     private JButton gerarTerrenoButton;
+    private JButton importarTerrenoButton;
     private JCheckBox fatorDeSombreamentoCheckBox;
     private JComboBox<AlgoritmoEnum> seletorAlgoritmo;
     private JComboBox<PaletaEnum> seletorPaleta;
     private JComboBox<TamanhosEnum> seletorTamanhosMatriz;
-    private JLabel imagemTerreno;
     private JTextField campoAltMaxima;
     private JTextField campoAltMinima;
     private JTextField campoSemente;
@@ -35,17 +35,21 @@ public class Interface extends JFrame {
     private JPanel painelOpcoesTamanho;
     private JPanel painelPaletaCores;
     private JPanel painelValueNoise;
+    private JScrollPane scrollImagem;
+    private PainelImagem painelExibicaoImagem;
     private PainelPaleta painelPaleta;
 
     public Interface() {
         setContentPane(painelMain);
         setTitle("Gerador de terreno");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(850, 600);
         setLocationRelativeTo(null);
         controlador = new Controlador();
-        imagemTerreno = new JLabel();
         painelPaleta = new PainelPaleta();
+        painelExibicaoImagem = new PainelImagem();
+        scrollImagem = new JScrollPane(painelExibicaoImagem, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         seletorAlgoritmo.setModel(new DefaultComboBoxModel<>(AlgoritmoEnum.values()));
         seletorAlgoritmo.setSelectedItem(AlgoritmoEnum.VALUE_NOISE);
         seletorTamanhosMatriz.setModel(new DefaultComboBoxModel<>(TamanhosEnum.values()));
@@ -53,19 +57,9 @@ public class Interface extends JFrame {
         seletorPaleta.setModel(new DefaultComboBoxModel<>(PaletaEnum.values()));
         seletorPaleta.setSelectedItem(PaletaEnum.CORES_30);
         painelImagem.setLayout(new java.awt.BorderLayout());
-        painelImagem.add(imagemTerreno, java.awt.BorderLayout.CENTER);
+        painelImagem.add(scrollImagem, java.awt.BorderLayout.CENTER);
         painelPaletaCores.setLayout(new java.awt.BorderLayout());
         painelPaletaCores.add(painelPaleta, java.awt.BorderLayout.CENTER);
-        gerarTerrenoButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (seletorAlgoritmo.getSelectedItem() == AlgoritmoEnum.VALUE_NOISE) {
-                    gerarTerrenoButtonValueNoise();
-                } else {
-                    gerarTerrenoButtonDiamondSquare();
-                }
-            }
-        });
         seletorAlgoritmo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -84,6 +78,23 @@ public class Interface extends JFrame {
                 }
             }
         });
+        gerarTerrenoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (seletorAlgoritmo.getSelectedItem() == AlgoritmoEnum.VALUE_NOISE) {
+                    gerarTerrenoButtonValueNoise();
+                } else {
+                    gerarTerrenoButtonDiamondSquare();
+                }
+            }
+        });
+        scrollImagem.getViewport().addComponentListener(
+                new java.awt.event.ComponentAdapter() {
+                    @Override
+                    public void componentResized(java.awt.event.ComponentEvent e) {
+                        painelExibicaoImagem.atualizarEscalaImagem(scrollImagem.getViewport().getExtentSize());
+                    }
+                });
         exportarImagemButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -134,9 +145,7 @@ public class Interface extends JFrame {
     }
 
     private void exibirImagem(BufferedImage img) {
-        imagemTerreno.setIcon(new ImageIcon(img));
-        painelImagem.revalidate();
-        painelImagem.repaint();
+        painelExibicaoImagem.setImagem(img, scrollImagem.getViewport().getExtentSize());
     }
 
     public void atualizarPainelAlg() {
