@@ -43,7 +43,7 @@ public class Controlador {
             boolean sombra) {
         GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
         Terreno novoTerreno = gerador.gerar(linhas, colunas);
-        BufferedImage novaImagem = new Renderizador(paleta, min, max, sombra).renderizar(novoTerreno);
+        BufferedImage novaImagem = new Renderizador(paleta, sombra).renderizar(novoTerreno);
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
