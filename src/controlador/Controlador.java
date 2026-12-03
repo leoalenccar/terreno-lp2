@@ -40,15 +40,23 @@ public class Controlador {
     }
 
     public BufferedImage gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas,
-            boolean sombra) {
-        GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
-        Terreno novoTerreno = gerador.gerar(linhas, colunas);
-        BufferedImage novaImagem = new Renderizador(paleta, sombra).renderizar(novoTerreno);
+                                     boolean sombra) {
+        Terreno novoTerreno = gerarTerreno(algoritmo, seed, min, max, linhas, colunas);
+        BufferedImage novaImagem = renderizarImagem(novoTerreno, sombra);
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
 
         return imagem;
+    }
+
+    private BufferedImage renderizarImagem(Terreno terreno, boolean sombra) {
+        return new Renderizador(paleta, sombra).renderizar(terreno);
+    }
+
+    private Terreno gerarTerreno(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas) {
+        GeradorAltitude gerador = new GeradorFactory().criar(algoritmo, seed, min, max);
+        return gerador.gerar(linhas, colunas);
     }
 
     public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
