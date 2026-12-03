@@ -1,9 +1,9 @@
 package terreno;
 
 public class Terreno {
-    private int altitudes[][];
-    private int linhas;
-    private int colunas;
+    private int[][] altitudes;
+    private final int linhas;
+    private final int colunas;
 
     private void validar(int lin, int col) {
         if (lin < 0 || lin >= linhas || col < 0 || col >= colunas) {
@@ -37,5 +37,25 @@ public class Terreno {
 
     public int getColunas() {
         return colunas;
+    }
+
+    public int[] getLimites() {
+
+        if (altitudes == null || altitudes.length == 0) {
+            throw new IllegalStateException("Terreno vazio");
+        }
+
+        int min = getAltitude(0, 0);
+        int max = min;
+
+        for (int ii = 0; ii < linhas; ii++) {
+            for (int jj = 0; jj < colunas; jj++) {
+                int altitude = getAltitude(ii, jj);
+                if (altitude < min) min = altitude;
+                if (altitude > max) max = altitude;
+            }
+        }
+
+        return new int[] {min,max};
     }
 }

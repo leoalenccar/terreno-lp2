@@ -6,28 +6,23 @@ import java.awt.image.BufferedImage;
 import terreno.Terreno;
 
 public class Renderizador {
-    private static double fatorSombra = 0.7;
-    private static double nivelAgua = 0.28;
-
-    private Paleta paleta;
+    private final static double FATOR_SOMBRA = 0.7;
+    private final static double NIVEL_AGUA = 0.28;
+    private final boolean usarSombra;
+    private final Paleta paleta;
     private int min;
     private int max;
-    private boolean usarSombra;
 
-    public Renderizador(Paleta paleta, int min, int max, boolean usarSombra) {
+    public Renderizador(Paleta paleta, boolean usarSombra) {
         if (paleta == null) {
             throw new IllegalArgumentException("Paleta não pode ser null");
         }
-        if (min >= max) {
-            throw new IllegalArgumentException("min deve ser menor que max");
-        }
         this.paleta = paleta;
-        this.min = min;
-        this.max = max;
         this.usarSombra = usarSombra;
     }
 
     private Color corAltitude(int altitude) {
+
         double t = (double) (altitude - min) / (max - min);
         int n = paleta.obterTamanho();
         int indice = (int) (t * (n - 1));
@@ -38,7 +33,7 @@ public class Renderizador {
 
     private boolean emSombra(Terreno t, int lin, int col, int dist) {
         int atual = t.getAltitude(lin, col);
-        int limiteAgua = min + (int) ((max - min) * nivelAgua);
+        int limiteAgua = min + (int) ((max - min) * NIVEL_AGUA);
 
         if (lin - dist < 0 || col - dist < 0 || atual <= limiteAgua) {
             return false;
@@ -48,15 +43,21 @@ public class Renderizador {
     }
 
     private Color escurecer(Color c) {
-        return new Color((int) (c.getRed() * fatorSombra), (int) (c.getGreen() * fatorSombra),
-                (int) (c.getBlue() * fatorSombra));
+        return new Color((int) (c.getRed() * FATOR_SOMBRA), (int) (c.getGreen() * FATOR_SOMBRA),
+                (int) (c.getBlue() * FATOR_SOMBRA));
     }
 
     public BufferedImage renderizar(Terreno t) {
         BufferedImage imagem = new BufferedImage(t.getColunas(), t.getLinhas(), BufferedImage.TYPE_INT_RGB);
-        int maior = Math.max(t.getLinhas(), t.getColunas());
+
+        int[] maxMin = t.getLimites();
+        this.min = maxMin[0];
+        this.max = maxMin[1];
+
+        int maiorDimensao = Math.max(t.getLinhas(), t.getColunas());
+
         int dist = 2;
-        if (maior > 513) {
+        if (maiorDimensao > 513) {
             dist = 3;
         }
 
