@@ -69,13 +69,13 @@ public class Interface extends JFrame {
         seletorPaleta.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                atualizarPainelCores();
-                if (seletorPaleta.getSelectedItem() == PaletaEnum.CINZA) {
-                    fatorDeSombreamentoCheckBox.setEnabled(false);
-                    fatorDeSombreamentoCheckBox.setSelected(false);
-                } else {
-                    fatorDeSombreamentoCheckBox.setEnabled(true);
-                }
+                selecionarPaleta();
+            }
+        });
+        fatorDeSombreamentoCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                selecionarPaleta();
             }
         });
         gerarTerrenoButton.addActionListener(new ActionListener() {
@@ -157,17 +157,31 @@ public class Interface extends JFrame {
         painelOpcoesTamanho.repaint();
     }
 
-    public void atualizarPainelCores() {
+    public void selecionarPaleta() {
         PaletaEnum paletaSelecionada = (PaletaEnum) seletorPaleta.getSelectedItem();
+        boolean sombra = fatorDeSombreamentoCheckBox.isSelected();
+
         if (paletaSelecionada == null) {
             return;
         }
         try {
-            controlador.selecionarPaleta(paletaSelecionada);
-            painelPaleta.setPaleta(controlador.obterPaleta());
+            controlador.atualizarPaleta(paletaSelecionada, sombra);
+            atualizarPainelCores();
         } catch (IOException err) {
             JOptionPane.showMessageDialog(painelMain, "Não foi possível carregar a paleta selecionada!");
         }
+
+        if (paletaSelecionada == PaletaEnum.CINZA) {
+            fatorDeSombreamentoCheckBox.setEnabled(false);
+            fatorDeSombreamentoCheckBox.setSelected(false);
+        } else {
+            fatorDeSombreamentoCheckBox.setEnabled(true);
+        }
+
+    }
+
+    private void atualizarPainelCores() {
+        painelPaleta.setPaleta(controlador.obterPaleta());
     }
 
     public void gerarTerrenoButtonValueNoise() {
@@ -201,9 +215,7 @@ public class Interface extends JFrame {
                         "A altura mínima não podem ser maior que a altura máxima!");
                 return;
             }
-            boolean sombra = fatorDeSombreamentoCheckBox.isSelected();
-            BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, largura, altura,
-                    sombra);
+            BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, largura, altura);
             exibirImagem(imagem);
         } catch (NumberFormatException erro) {
             JOptionPane.showMessageDialog(painelMain, "Os campos não aceitam valores que não sejam inteiros!");
@@ -234,22 +246,19 @@ public class Interface extends JFrame {
             }
             boolean sombra = fatorDeSombreamentoCheckBox.isSelected();
             if (tamanhos == TamanhosEnum.PEQUENA_17) {
-                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 17, 17, sombra);
+                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 17, 17);
                 exibirImagem(imagem);
             } else if (tamanhos == TamanhosEnum.MEDIA_65) {
-                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 65, 65, sombra);
+                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 65, 65);
                 exibirImagem(imagem);
             } else if (tamanhos == TamanhosEnum.GRANDE_257) {
-                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 257, 257,
-                        sombra);
+                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 257, 257);
                 exibirImagem(imagem);
             } else if (tamanhos == TamanhosEnum.GIGANTE_513) {
-                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 513, 513,
-                        sombra);
+                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 513, 513);
                 exibirImagem(imagem);
             } else if (tamanhos == TamanhosEnum.ENORME_1025) {
-                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 1025, 1025,
-                        sombra);
+                BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, 1025, 1025);
                 exibirImagem(imagem);
             }
         } catch (NumberFormatException erro) {
