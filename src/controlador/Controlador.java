@@ -40,7 +40,7 @@ public class Controlador {
     }
 
     public BufferedImage gerarImagem(AlgoritmoEnum algoritmo, long seed, int min, int max, int linhas, int colunas,
-                                     boolean sombra) {
+            boolean sombra) {
         Terreno novoTerreno = gerarTerreno(algoritmo, seed, min, max, linhas, colunas);
         BufferedImage novaImagem = renderizarImagem(novoTerreno, sombra);
 

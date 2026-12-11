@@ -8,6 +8,8 @@ import enums.PaletaEnum;
 import enums.SaidaEnum;
 import enums.TamanhosEnum;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
@@ -15,7 +17,6 @@ import java.io.File;
 import java.io.IOException;
 
 public class Interface extends JFrame {
-    private Controlador controlador;
     private JButton exportarImagemButton;
     private JButton exportarTerrenoButton;
     private JButton gerarTerrenoButton;
@@ -29,37 +30,44 @@ public class Interface extends JFrame {
     private JTextField campoSemente;
     private JTextField campoTamAltura;
     private JTextField campoTamLargura;
+    private JPanel painelConfiguracoes;
     private JPanel painelDiamondSquare;
     private JPanel painelImagem;
     private JPanel painelMain;
     private JPanel painelOpcoesTamanho;
     private JPanel painelPaletaCores;
     private JPanel painelValueNoise;
-    private JScrollPane scrollImagem;
-    private PainelImagem painelExibicaoImagem;
-    private PainelPaleta painelPaleta;
+    private JPanel painelVisualizacao;
+    private final Controlador controlador;
+    private final JScrollPane scrollImagem;
+    private final PainelImagem painelExibicaoImagem;
+    private final PainelPaleta painelPaleta;
 
     public Interface() {
         setContentPane(painelMain);
         setTitle("Gerador de terreno");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(850, 600);
+        setSize(850, 650);
         setLocationRelativeTo(null);
         controlador = new Controlador();
         painelPaleta = new PainelPaleta();
         painelExibicaoImagem = new PainelImagem();
         scrollImagem = new JScrollPane(painelExibicaoImagem, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
                 JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollImagem.setPreferredSize(new Dimension(600, 450));
+        scrollImagem.setMinimumSize(new Dimension(0, 0));
         seletorAlgoritmo.setModel(new DefaultComboBoxModel<>(AlgoritmoEnum.values()));
         seletorAlgoritmo.setSelectedItem(AlgoritmoEnum.VALUE_NOISE);
         seletorTamanhosMatriz.setModel(new DefaultComboBoxModel<>(TamanhosEnum.values()));
         seletorTamanhosMatriz.setSelectedItem(TamanhosEnum.PEQUENA_17);
         seletorPaleta.setModel(new DefaultComboBoxModel<>(PaletaEnum.values()));
         seletorPaleta.setSelectedItem(PaletaEnum.CORES_30);
+        painelImagem.setMinimumSize(new Dimension(0, 0));
         painelImagem.setLayout(new java.awt.BorderLayout());
         painelImagem.add(scrollImagem, java.awt.BorderLayout.CENTER);
         painelPaletaCores.setLayout(new java.awt.BorderLayout());
         painelPaletaCores.add(painelPaleta, java.awt.BorderLayout.CENTER);
+        painelOpcoesTamanho.setLayout(new BorderLayout());
         seletorAlgoritmo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -151,8 +159,16 @@ public class Interface extends JFrame {
     public void atualizarPainelAlg() {
         AlgoritmoEnum algoritmo = (AlgoritmoEnum) seletorAlgoritmo.getSelectedItem();
         boolean value_noise = algoritmo == AlgoritmoEnum.VALUE_NOISE;
-        painelValueNoise.setVisible(value_noise);
-        painelDiamondSquare.setVisible(!value_noise);
+        painelOpcoesTamanho.removeAll();
+        if (value_noise) {
+            painelOpcoesTamanho.add(
+                    painelValueNoise,
+                    BorderLayout.NORTH);
+        } else {
+            painelOpcoesTamanho.add(
+                    painelDiamondSquare,
+                    BorderLayout.NORTH);
+        }
         painelOpcoesTamanho.revalidate();
         painelOpcoesTamanho.repaint();
     }
@@ -174,12 +190,12 @@ public class Interface extends JFrame {
         long seed;
         int altura_min;
         int altura_max;
-        int largura;
         int altura;
+        int largura;
         if (campoSemente.getText().trim().isEmpty() || campoAltMinima.getText().trim().isEmpty()
                 || campoAltMaxima.getText().trim().isEmpty()
-                || campoTamLargura.getText().trim().isEmpty()
-                || campoTamAltura.getText().trim().isEmpty()) {
+                || campoTamAltura.getText().trim().isEmpty()
+                || campoTamLargura.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(painelMain, "Nenhum dos campos podem estar vazios!");
             return;
         }
@@ -188,21 +204,21 @@ public class Interface extends JFrame {
             seed = Long.parseLong(campoSemente.getText().trim());
             altura_min = Integer.parseInt(campoAltMinima.getText().trim());
             altura_max = Integer.parseInt(campoAltMaxima.getText().trim());
-            largura = Integer.parseInt(campoTamLargura.getText().trim());
             altura = Integer.parseInt(campoTamAltura.getText().trim());
+            largura = Integer.parseInt(campoTamLargura.getText().trim());
 
             if (largura <= 0 || altura <= 0) {
                 JOptionPane.showMessageDialog(painelMain,
                         "A altura e/ou largura da matriz deve(m) ser maior(es) que zero!");
                 return;
             }
-            if (altura_min > altura_max) {
+            if (altura_min >= altura_max) {
                 JOptionPane.showMessageDialog(painelMain,
-                        "A altura mínima não podem ser maior que a altura máxima!");
+                        "A altura mínima não podem ser maior ou igual que a altura máxima!");
                 return;
             }
             boolean sombra = fatorDeSombreamentoCheckBox.isSelected();
-            BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, largura, altura,
+            BufferedImage imagem = controlador.gerarImagem(algoritmo, seed, altura_min, altura_max, altura, largura,
                     sombra);
             exibirImagem(imagem);
         } catch (NumberFormatException erro) {

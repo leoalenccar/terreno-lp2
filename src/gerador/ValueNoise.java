@@ -92,6 +92,5 @@ public class ValueNoise extends GeradorAltitude {
                 terreno.setAltitude(i, j, (int) Math.round(min + valor * (max - min)));
             }
         }
-
     }
 }
