@@ -53,7 +53,7 @@ public class Controlador {
         BufferedImage novaImagem = renderizarImagem(terrenoImportado);
 
         this.terreno = terrenoImportado;
-         this.imagem = novaImagem;
+        this.imagem = novaImagem;
 
          return imagem;
     }
