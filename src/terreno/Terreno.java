@@ -51,11 +51,12 @@ public class Terreno {
         for (int ii = 0; ii < linhas; ii++) {
             for (int jj = 0; jj < colunas; jj++) {
                 int altitude = getAltitude(ii, jj);
-                if (altitude < min) min = altitude;
-                if (altitude > max) max = altitude;
+                if (altitude < min)
+                    min = altitude;
+                if (altitude > max)
+                    max = altitude;
             }
         }
-
-        return new int[] {min,max};
+        return new int[] { min, max };
     }
 }
