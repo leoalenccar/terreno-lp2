@@ -360,7 +360,7 @@
             <properties>
               <font name="Verdana"/>
               <text value="Importar terreno"/>
-              <visible value="false"/>
+              <visible value="true"/>
             </properties>
           </component>
           <hspacer id="b6cab">

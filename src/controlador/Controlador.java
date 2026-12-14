@@ -24,6 +24,7 @@ public class Controlador {
     BufferedImage imagem;
     Paleta paleta;
     boolean sombreamento = false;
+    boolean terrenoImportado = false;
 
     public void atualizarPaleta(PaletaEnum cor, boolean sombra) throws IOException {
         Path caminho = Path.of("resources/cores_30.hex");
@@ -44,18 +45,20 @@ public class Controlador {
 
         this.terreno = novoTerreno;
         this.imagem = novaImagem;
+        this.terrenoImportado = false;
 
         return imagem;
     }
 
-    public BufferedImage importarTerreno(Path caminho){
+    public BufferedImage importarTerreno(Path caminho) {
         Terreno terrenoImportado = desserializar(caminho);
         BufferedImage novaImagem = renderizarImagem(terrenoImportado);
 
         this.terreno = terrenoImportado;
         this.imagem = novaImagem;
+        this.terrenoImportado = true;
 
-         return imagem;
+        return imagem;
     }
 
     public void exportarArquivo(SaidaEnum tipoSaida, Path caminho) {
@@ -70,6 +73,14 @@ public class Controlador {
         return paleta;
     }
 
+    public BufferedImage atualizarImagemImportada() {
+        if (!terrenoImportado || terreno == null) {
+            return null;
+        }
+
+        this.imagem = renderizarImagem(terreno);
+        return imagem;
+    }
 
     private BufferedImage renderizarImagem(Terreno terreno) {
         return new Renderizador(paleta, sombreamento).renderizar(terreno);
@@ -80,7 +91,7 @@ public class Controlador {
         return gerador.gerar(linhas, colunas);
     }
 
-    private Terreno desserializar(Path caminho){
+    private Terreno desserializar(Path caminho) {
         try (BufferedReader br = Files.newBufferedReader(caminho)) {
 
             // Linha 1: "Tamanho: L x C"

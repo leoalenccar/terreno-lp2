@@ -87,6 +87,7 @@ E os botões:
 - Gerar terreno: cria e exibe a imagem
 - Exportar imagem: salva a imagem em PNG
 - Exportar terreno: salva a matriz de altitudes em TXT
+- Importar terreno: carrega uma matriz de altitudes e a transforma em uma imagem
 
 ## Testes (com assert):
 ```bash
